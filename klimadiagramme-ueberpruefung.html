@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vertiefung: Klimadiagramme auswerten – Erdkunde Klasse 7</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#1d2733;--mute:#5b6b7d;--blue:#1f6fb2;--ok:#1f8f4e;--bad:#c0392b;--line:#d9e2ec}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header.top{background:linear-gradient(135deg,#1f6fb2,#2a9d8f);color:#fff;border-radius:14px;padding:20px 22px;margin-bottom:16px}
+header.top h1{margin:0 0 4px;font-size:1.5rem}
+header.top p{margin:0;opacity:.92}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.who label{font-size:.85rem;display:flex;flex-direction:column;gap:3px;flex:1;min-width:140px}
+.who input{padding:8px 10px;border-radius:8px;border:0;font-size:1rem}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+section.card>h2{margin:0 0 4px;font-size:1.2rem;color:var(--blue)}
+.pts{font-size:.8rem;color:var(--mute);font-weight:600}
+.sub{color:var(--mute);margin:0 0 12px;font-size:.95rem}
+.q{border-top:1px dashed var(--line);padding:12px 0}
+.q:first-of-type{border-top:0}
+.q .t{font-weight:600;margin-bottom:6px}
+.q .t small{font-weight:400;color:var(--mute)}
+select,input[type=text],textarea{font:inherit;padding:7px 9px;border:1.5px solid #b8c6d6;border-radius:8px;background:#fff;max-width:100%}
+textarea{width:100%;min-height:110px;resize:vertical}
+input.num{width:90px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
+.ok{border-color:var(--ok)!important;background:#eaf7ef!important}
+.bad{border-color:var(--bad)!important;background:#fdeeee!important}
+.fb{font-size:.85rem;font-weight:600}
+.fb.ok{color:var(--ok);background:none!important}
+.fb.bad{color:var(--bad);background:none!important}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.dia{border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}
+.dia svg{width:100%;height:auto;display:block}
+.legend{font-size:.78rem;color:var(--mute);margin:6px 2px 0}
+.help{background:#fff8e1;border:1px solid #f3dc8a;border-radius:10px;padding:10px 14px;margin-bottom:16px}
+.help summary{cursor:pointer;font-weight:700}
+.help ol{margin:8px 0 0 18px;padding:0}
+.loesung{background:#eef6ff;border-left:4px solid var(--blue);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:.95rem}
+.loesung label{display:block;margin:4px 0;cursor:pointer}
+.loesung .m{font-style:italic}
+.bar{position:sticky;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;z-index:5}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--blue);color:#fff}
+button.sec{background:#e6edf5;color:var(--ink)}
+#result{display:none;text-align:center}
+#result .big{font-size:2.2rem;font-weight:800;color:var(--blue)}
+.meter{height:14px;background:#e6edf5;border-radius:8px;overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#e76f51,#f4a261,#2a9d8f);width:0;transition:width .6s}
+table.l{width:100%;border-collapse:collapse;font-size:.9rem}
+table.l td{border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:top}
+[hidden]{display:none!important}
+@media print{.bar,.help summary::marker{display:none}body{background:#fff}section.card{break-inside:avoid;border-color:#999}.loesung{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>Klimadiagramme auswerten – Vertiefung</h1>
+  <p>Erdkunde · Klasse 7 · Hausaufgabe / Selbstüberprüfung</p>
+  <div class="who">
+    <label>Name<input type="text" id="name" placeholder="Vor- und Nachname"></label>
+    <label>Klasse / Datum<input type="text" id="klasse" placeholder="z. B. 7a, 27.11."></label>
+  </div>
+</header>
+
+<details class="help">
+  <summary>💡 Hilfe: So wertest du ein Klimadiagramm aus</summary>
+  <ol>
+    <li><b>Orientieren:</b> Ort/Land, Titel, Achsen (links °C, rechts mm Niederschlag).</li>
+    <li><b>Temperatur (rote Linie):</b> wärmster und kältester Monat mit Werten, Verlauf, Temperaturamplitude (höchster − tiefster Wert).</li>
+    <li><b>Niederschlag (blaue Säulen):</b> niederschlagsreichster und trockenster Monat, Verteilung über das Jahr (gleichmäßig? Regen-/Trockenzeit?).</li>
+    <li><b>Jahreswerte:</b> Jahresmitteltemperatur (Ø) und Jahresniederschlag (Summe aller Monate).</li>
+    <li><b>Interpretieren:</b> Was bedeutet das? Jahreszeiten? Wachstum von Pflanzen? Zu welcher Klimazone passt der Ort?</li>
+  </ol>
+  <p class="legend">Maßstab: Bis 100 mm gilt 10 °C = 20 mm. Ab 100 mm ist der Maßstab verkleinert (10 °C = 200 mm) – diese Säulenteile sind <b>dunkelblau</b>.</p>
+</details>
+
+<div id="content"></div>
+
+<section class="card" id="result"></section>
+<section class="card" id="teacher" hidden>
+  <h2>Lösungsübersicht (Lehrkraft)</h2>
+  <table class="l" id="ltable"></table>
+</section>
+</div>
+
+<div class="bar">
+  <button id="btnCheck">✔ Auswerten</button>
+  <button class="sec" onclick="window.print()">🖨 Drucken</button>
+  <button class="sec" onclick="location.reload()">↺ Neu starten</button>
+</div>
+
+<script>
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const MS=['J','F','M','A','M','J','J','A','S','O','N','D'];
+const ST={
+ rom:{n:'Rom (Italien)',t:[8,9,11,14,18,22,25,24.5,22,17,12,9],p:[70,70,60,55,40,25,15,20,65,100,110,85]},
+ kassel:{n:'Kassel (Deutschland)',t:[0.5,1.1,4.5,8.5,13,16,18,17.5,13.5,9,4.5,1.5],p:[45,35,45,40,60,70,65,60,50,45,50,55]},
+ manaus:{n:'Ort B',t:[27,27,27,27,27,27,27,28,28,28,28,27],p:[280,290,310,300,250,110,90,60,70,110,170,230]},
+ kairo:{n:'Ort A',t:[14,15,18,21,25,28,29,29,27,24,20,15.5],p:[5,4,4,1,0,0,0,0,0,1,3,5]},
+ barrow:{n:'Ort C',t:[-25,-26,-26,-18,-7,1,4,3,-3,-12,-20,-24],p:[5,4,4,4,4,8,20,22,15,11,6,5]},
+ moskau:{n:'Moskau (Russland)',t:[-6.5,-5.5,-1,6.5,13,17,19,17,11.5,5.5,-1,-5],p:[40,35,35,40,50,75,85,80,65,60,50,50]}
+};
+const sum=a=>a.reduce((x,y)=>x+y,0), avg=a=>sum(a)/a.length;
+const imax=a=>a.indexOf(Math.max(...a)), imin=a=>a.indexOf(Math.min(...a));
+const f1=x=>(Math.round(x*10)/10).toString().replace('.',',');
+const units=p=>p<=100?p/2:50+(p-100)/20;
+
+function diagram(st){
+ const W=380,H=300,L=42,R=42,T=36,B=26,pw=W-L-R,ph=H-T-B;
+ const maxU=Math.max(...st.p.map(units));
+ const ymax=Math.max(30,Math.ceil(Math.max(Math.max(...st.t),maxU)/10)*10);
+ const ymin=Math.min(0,Math.floor(Math.min(...st.t)/10)*10);
+ const Y=u=>T+ph*(ymax-u)/(ymax-ymin), bw=pw/12;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Klimadiagramm ${st.n}"><rect width="${W}" height="${H}" fill="#fff"/>`;
+ s+=`<text x="${W/2}" y="15" text-anchor="middle" font-weight="700" font-size="13">${st.n}</text>`;
+ s+=`<text x="${L-6}" y="30" text-anchor="end" font-size="10" fill="#d62828">°C</text><text x="${W-R+6}" y="30" font-size="10" fill="#1f6fb2">mm</text>`;
+ for(let u=ymin;u<=ymax;u+=10){
+  const y=Y(u);
+  s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="${u===0?'#333':'#e3e9f0'}" stroke-width="${u===0?1.4:1}"/>`;
+  s+=`<text x="${L-6}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#d62828">${u}</text>`;
+  if(u>=0){const mm=u<=50?2*u:100+(u-50)*20;s+=`<text x="${W-R+6}" y="${y+3.5}" font-size="10" fill="#1f6fb2">${mm}</text>`;}
+ }
+ st.p.forEach((p,i)=>{
+  const x=L+i*bw+bw*.15,w=bw*.7,u=units(p),lo=Math.min(u,50);
+  if(lo>0)s+=`<rect x="${x}" y="${Y(lo)}" width="${w}" height="${Y(0)-Y(lo)}" fill="#5aa9e6"/>`;
+  if(u>50)s+=`<rect x="${x}" y="${Y(u)}" width="${w}" height="${Y(50)-Y(u)}" fill="#1b4f8f"/>`;
+ });
+ s+=`<polyline fill="none" stroke="#d62828" stroke-width="2.4" points="${st.t.map((t,i)=>(L+i*bw+bw/2)+','+Y(t)).join(' ')}"/>`;
+ st.t.forEach((t,i)=>{s+=`<circle cx="${L+i*bw+bw/2}" cy="${Y(t)}" r="2.6" fill="#d62828"/>`;});
+ MS.forEach((m,i)=>{s+=`<text x="${L+i*bw+bw/2}" y="${H-8}" text-anchor="middle" font-size="11">${m}</text>`;});
+ return s+'</svg>';
+}
+const dia=(st,cap)=>`<div class="dia">${diagram(st)}${cap?`<div class="legend">${cap}</div>`:''}</div>`;
+
+/* ---------- Aufgabenbausteine ---------- */
+const items=[]; let uid=0, qn=0;
+const ZONES=['Tropische Zone','Subtropische Zone','Gemäßigte Zone','Subpolare Zone','Polare Zone'];
+function sel(opts,correct,label,pts=1){
+ const id='i'+(++uid); items.push({id,type:'sel',correct,pts,label,ans:correct});
+ return `<span class="row"><select id="${id}"><option value="">– wählen –</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select><span class="fb" id="fb_${id}"></span></span>`;
+}
+function num(correct,tol,unit,label,pts=1,show){
+ const id='i'+(++uid); items.push({id,type:'num',correct,tol,pts,label,ans:(show||f1(correct))+' '+unit});
+ return `<span class="row"><input class="num" type="text" inputmode="decimal" id="${id}"> ${unit}<span class="fb" id="fb_${id}"></span></span>`;
+}
+function free(rows,crit,muster,label){
+ const id='f'+(++uid); items.push({id,type:'free',max:crit.length,label,ans:muster});
+ return `<textarea id="${id}" rows="${rows}" placeholder="Schreibe in ganzen Sätzen …"></textarea>
+ <div class="loesung" hidden><div><b>Musterlösung:</b> <span class="m">${muster}</span></div>
+ <div style="margin-top:6px"><b>Prüfe dich selbst – Das steht in meinem Text:</b></div>
+ ${crit.map(c=>`<label><input type="checkbox" class="crit"> ${c}</label>`).join('')}</div>`;
+}
+const Q=(txt,body,note)=>`<div class="q"><div class="t">${++qn}. ${txt}${note?` <small>${note}</small>`:''}</div>${body}</div>`;
+const month=(correct,label)=>sel(MON,correct,label);
+
+/* ---------- Teil A ---------- */
+let html='';
+html+=`<section class="card"><h2>Teil A – Grundwissen <span class="pts" data-sec></span></h2><p class="sub">Wetter, Witterung, Klima und der Aufbau eines Klimadiagramms.</p>`;
+const wk=['Wetter','Witterung','Klima'];
+html+=Q('Ordne richtig zu.',
+ `<div class="row">„Im Mittel regnet es in Kassel im Juni 70 mm.“ → ${sel(wk,'Klima','A1 Klima')}</div>
+  <div class="row">„Heute ist es in Paderborn bewölkt bei 6 °C und leichtem Wind.“ → ${sel(wk,'Wetter','A1 Wetter')}</div>
+  <div class="row">„Der Februar war in diesem Jahr zwei Wochen lang kalt und trocken.“ → ${sel(wk,'Witterung','A1 Witterung')}</div>`);
+html+=Q('Für ein Klimadiagramm werden Temperatur und Niederschlag über einen Zeitraum von … gemessen und gemittelt.',
+ sel(['1 Jahr','10 Jahren','30 Jahren','100 Jahren'],'30 Jahren','A2 Messzeitraum'));
+html+=Q('Wie werden die Werte im Klimadiagramm dargestellt?',
+ `<div class="row">Die Temperatur wird dargestellt als ${sel(['rote Linie','blaue Säulen'],'rote Linie','A3 Temperatur')}</div>
+  <div class="row">Der Niederschlag wird dargestellt als ${sel(['rote Linie','blaue Säulen'],'blaue Säulen','A3 Niederschlag')}</div>`);
+html+=Q('Warum werden Klimawerte über viele Jahre gemittelt?',
+ sel(['Damit einzelne extreme Jahre das Ergebnis nicht verfälschen.','Weil man nur einmal im Jahr messen kann.','Damit man das Wetter von morgen genau vorhersagen kann.'],'Damit einzelne extreme Jahre das Ergebnis nicht verfälschen.','A4 Mittelwert'));
+html+='</section>';
+
+/* ---------- Teil B ---------- */
+const K=ST.rom, kmax=Math.max(...K.t), kmin=Math.min(...K.t);
+html+=`<section class="card"><h2>Teil B – Klimadiagramm Rom auswerten (Vertiefung) <span class="pts" data-sec></span></h2><p class="sub">Kassel kennst du aus dem Unterricht – jetzt wendest du die Methode auf einen neuen Ort an. Lies die Werte möglichst genau ab. Kleine Abweichungen werden toleriert.</p>${dia(K,'Rote Linie: Temperatur (linke Achse) · Blaue Säulen: Niederschlag (rechte Achse)')}`;
+html+=Q('Temperatur',
+ `<div class="row">Wärmster Monat: ${month(MON[imax(K.t)],'B1 wärmster Monat')} mit ${num(kmax,1,'°C','B1 Höchsttemperatur')}</div>
+  <div class="row">Kältester Monat: ${month(MON[imin(K.t)],'B1 kältester Monat')} mit ${num(kmin,1,'°C','B1 Tiefsttemperatur')}</div>
+  <div class="row">Temperaturamplitude (Höchstwert − Tiefstwert): ${num(kmax-kmin,1.5,'°C','B1 Amplitude')}</div>
+  <div class="row">Jahresmitteltemperatur (Ø): ${num(avg(K.t),1,'°C','B1 Jahresmittel')}</div>`);
+html+=Q('Niederschlag',
+ `<div class="row">Niederschlagsreichster Monat: ${month(MON[imax(K.p)],'B2 nassester Monat')}</div>
+  <div class="row">Trockenster Monat: ${month(MON[imin(K.p)],'B2 trockenster Monat')}</div>
+  <div class="row">Jahresniederschlag (Summe aller Monate): ${num(sum(K.p),60,'mm','B2 Jahressumme')}</div>`);
+html+=Q('Beschreibe das Klimadiagramm von Rom in ganzen Sätzen.',
+ free(6,[
+  'Ich habe den kältesten und den wärmsten Monat <b>mit Werten</b> genannt.',
+  'Ich habe den <b>Verlauf</b> beschrieben (steigt zum Sommer, sinkt zum Winter).',
+  'Ich habe den niederschlagsreichsten und den trockensten Monat genannt.',
+  'Ich habe Jahresmitteltemperatur <b>und</b> Jahresniederschlag genannt.'],
+  `In Rom ist es im Januar mit etwa 8 °C am kältesten und im Juli mit etwa 25 °C am wärmsten. Die Temperatur steigt vom Winter zum Sommer an und sinkt danach wieder, die Amplitude beträgt etwa 17 °C. Die Jahresmitteltemperatur liegt bei rund 16 °C. Am meisten regnet es im November (ca. 110 mm), am wenigsten im Juli (ca. 15 mm). Der Jahresniederschlag beträgt etwa 715 mm.`,
+  'B3 Beschreibung'),'(Beschreiben)');
+html+=Q('Interpretiere: Zu welcher Klimazone passt Rom? Vergleiche mit Kassel und begründe mit Werten aus dem Diagramm.',
+ free(5,[
+  'Ich habe Rom der <b>subtropischen Zone</b> zugeordnet.',
+  'Ich habe mit der Temperatur begründet (heiße Sommer um 25 °C, milde Winter, wärmer als in Kassel).',
+  'Ich habe mit dem Niederschlag begründet (trockener Sommer, Regen vor allem im Herbst und Winter).'],
+  `Rom liegt in der subtropischen Zone (Mittelmeerklima). Die Sommer sind mit etwa 25 °C heiß, die Winter mit 8 bis 9 °C mild und deutlich wärmer als in Kassel. Im Sommer ist es sehr trocken (Juli nur ca. 15 mm), der meiste Regen fällt im Herbst und Winter. Im Unterschied zu Kassel gibt es also eine Trockenzeit im Sommer.`,
+  'B4 Interpretation'),'(Interpretieren)');
+html+='</section>';
+
+/* ---------- Teil C ---------- */
+html+=`<section class="card"><h2>Teil C – Klimadiagramme zuordnen <span class="pts" data-sec></span></h2><p class="sub">Drei Orte aus drei verschiedenen Klimazonen. Ordne jedem Diagramm die Klimazone zu und wähle die passende Begründung.</p><div class="dgrid">`;
+const zc=[
+ ['kairo','Subtropische Zone',['Alle Monate sehr trocken (unter 10 mm), Sommer sehr heiß, Winter mild.','Hohe Niederschläge in jedem Monat, ganzjährig gleich warm.','Alle Monate unter 0 °C, Schnee im ganzen Jahr.'],'Alle Monate sehr trocken (unter 10 mm), Sommer sehr heiß, Winter mild.'],
+ ['manaus','Tropische Zone',['Ganzjährig um 27 °C und sehr hohe Niederschläge, kaum Temperaturschwankung.','Vier deutliche Jahreszeiten mit kaltem Winter.','Fast kein Niederschlag, große Temperaturunterschiede.'],'Ganzjährig um 27 °C und sehr hohe Niederschläge, kaum Temperaturschwankung.'],
+ ['barrow','Polare Zone',['Nur ein bis zwei Monate über 0 °C, sehr wenig Niederschlag, lange kalte Winter.','Ganzjährig warm und regenreich.','Heiße Sommer über 25 °C und milde Winter.'],'Nur ein bis zwei Monate über 0 °C, sehr wenig Niederschlag, lange kalte Winter.']
+];
+zc.forEach(([k,z,opts,ok])=>{
+ const st=ST[k]; const lab=st.n;
+ html+=`<div class="q" style="border:0"><div class="t">${lab}</div>${dia(st)}
+ <div class="row" style="margin-top:6px">Klimazone: ${sel(ZONES,z,'C '+lab+' Zone')}</div>
+ <div class="row">Begründung: ${sel(opts,ok,'C '+lab+' Begründung')}</div></div>`;
+});
+html+='</div></section>';
+
+/* ---------- Teil D ---------- */
+const MO=ST.moskau, mmax=Math.max(...MO.t), mmin=Math.min(...MO.t);
+html+=`<section class="card"><h2>Teil D – Anwenden und Urteilen <span class="pts" data-sec></span></h2><p class="sub">Jetzt wendest du dein Wissen an.</p>`;
+html+=Q('Richtig oder falsch?',
+ `<div class="row">Ein Klimadiagramm zeigt die Temperatur an einem bestimmten Tag. → ${sel(['richtig','falsch'],'falsch','D1a')}</div>
+  <div class="row">Eine große Temperaturamplitude spricht für deutliche Jahreszeiten. → ${sel(['richtig','falsch'],'richtig','D1b')}</div>
+  <div class="row">Im Diagramm von Ort A (Kairo-Typ) regnet es in jedem Monat mehr als 50 mm. → ${sel(['richtig','falsch'],'falsch','D1c')}</div>
+  <div class="row">Dunkelblaue Säulenteile zeigen Niederschlag über 100 mm mit verkleinertem Maßstab. → ${sel(['richtig','falsch'],'richtig','D1d')}</div>`);
+html+=Q('Anwendung: Eine Bauernfamilie möchte Reis anbauen. Reis braucht ganzjährig Wärme und sehr viel Wasser. Welcher Ort aus Teil C passt am besten?',
+ `<div class="row">Am besten geeignet ist: ${sel(['Ort A','Ort B','Ort C'],'Ort B','D2 Ort')}</div>
+  <div class="row">Begründung: ${sel(['Ganzjährig warm und hohe Niederschläge.','Kaum Niederschlag, aber heiß.','Kalt, aber mit gleichmäßigem Niederschlag.'],'Ganzjährig warm und hohe Niederschläge.','D2 Begründung')}</div>`);
+html+=Q('Werte das Klimadiagramm von Moskau vollständig aus: beschreibe Temperatur und Niederschlag, interpretiere und ordne es einer Klimazone zu.',
+ `${dia(MO,'Rote Linie: Temperatur · Blaue Säulen: Niederschlag')}`+
+ free(10,[
+  'Ich habe kältesten und wärmsten Monat <b>mit Werten</b> genannt.',
+  'Ich habe Amplitude <b>oder</b> Jahresmitteltemperatur genannt.',
+  'Ich habe Niederschlagsmaximum/-minimum und den Jahresniederschlag genannt.',
+  'Ich habe erkannt, dass es im Winter (ca. November bis März) unter 0 °C ist.',
+  'Ich habe interpretiert: große Amplitude → deutliche Jahreszeiten, warme Sommer, kalte Winter.',
+  'Ich habe eine Klimazone zugeordnet (gemäßigte Zone, eher kontinental) und begründet.'],
+  `Das Klimadiagramm zeigt Moskau in Russland. Am kältesten ist es im Januar mit etwa −6,5 °C, am wärmsten im Juli mit etwa 19 °C. Die Amplitude beträgt rund 25,5 °C, die Jahresmitteltemperatur etwa 6 °C. Von November bis März liegen die Temperaturen um oder unter 0 °C. Niederschlag fällt in jedem Monat, am meisten im Juli (ca. 85 mm) und am wenigsten im Februar und März (ca. 35 mm). Der Jahresniederschlag beträgt etwa 665 mm. Die große Temperaturamplitude zeigt kalte Winter und warme Sommer mit deutlichen Jahreszeiten. Moskau gehört zur gemäßigten Zone, mit eher kontinentalem Klima.`,
+  'D3 Moskau'),'(Beschreiben · Interpretieren · Zuordnen)');
+html+='</section>';
+
+document.getElementById('content').innerHTML=html;
+
+/* ---------- Auswertung ---------- */
+const $=id=>document.getElementById(id);
+let evaluated=false;
+const maxTotal=items.reduce((a,i)=>a+(i.type==='free'?i.max:i.pts),0);
+document.querySelectorAll('[data-sec]').forEach(el=>{
+ const sec=el.closest('section'); let m=0;
+ items.forEach(it=>{if(sec.querySelector('#'+it.id))m+=(it.type==='free'?it.max:it.pts);});
+ el.textContent='('+m+' Punkte)';
+});
+function score(){
+ let got=0;
+ items.forEach(it=>{
+  if(it.type==='free'){const box=$(it.id).closest('.q').querySelectorAll('.crit:checked');got+=box.length;}
+  else if(it.ok)got+=it.pts;
+ });
+ return got;
+}
+function showResult(){
+ const got=score(),pc=Math.round(100*got/maxTotal);
+ let msg=pc>=85?'Sehr sicher – stark gemacht! 🎉':pc>=65?'Gut! Schau dir noch die rot markierten Stellen an.':pc>=45?'Auf dem Weg. Lies die Hilfe oben noch einmal und übe die rot markierten Aufgaben.':'Noch Übungsbedarf. Sieh dir die Zusammenfassung und Seite 193 im Schulbuch an und versuche es erneut.';
+ const r=$('result'); r.style.display='block';
+ r.innerHTML=`<h2>Dein Ergebnis</h2><div class="big">${got} / ${maxTotal} Punkte</div><div class="meter"><i style="width:${pc}%"></i></div><p><b>${pc} %</b> – ${msg}</p><p class="legend">Bei den Textaufgaben zählt dein Haken bei „Das steht in meinem Text“ – sei ehrlich zu dir selbst.</p>`;
+}
+$('btnCheck').onclick=()=>{
+ evaluated=true;
+ document.querySelectorAll('.loesung').forEach(e=>e.hidden=false);
+ items.forEach(it=>{
+  if(it.type==='free')return;
+  const el=$(it.id),fb=$('fb_'+it.id);
+  let ok=false;
+  if(it.type==='sel')ok=el.value===it.correct;
+  else{const v=parseFloat(el.value.replace(',','.'));ok=!isNaN(v)&&Math.abs(v-it.correct)<=it.tol;}
+  it.ok=ok;
+  el.classList.toggle('ok',ok);el.classList.toggle('bad',!ok);
+  fb.className='fb '+(ok?'ok':'bad');
+  fb.textContent=ok?'✓':'✗ '+(it.type==='num'?'ca. '+it.ans:'Lösung: '+it.ans);
+ });
+ showResult();
+ $('result').scrollIntoView({behavior:'smooth',block:'center'});
+};
+document.addEventListener('change',e=>{if(evaluated&&e.target.classList.contains('crit'))showResult();});
+
+/* Lehrkraft-Ansicht: Datei-URL mit #lehrer öffnen */
+if(location.hash==='#lehrer'){
+ $('teacher').hidden=false;
+ $('ltable').innerHTML=items.map(i=>`<tr><td><b>${i.label}</b></td><td>${i.type==='free'?i.ans:i.ans}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
